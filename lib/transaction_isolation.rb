@@ -47,7 +47,7 @@ module TransactionIsolation
           end
 
           TransactionIsolation.apply_activerecord_patch
-        rescue ActiveRecord::NoDatabaseError
+        rescue ActiveRecord::NoDatabaseError, ActiveRecord::ConnectionNotEstablished, Mysql2::Error::ConnectionError
           # This is expected when running rake db:create
         end
       end
